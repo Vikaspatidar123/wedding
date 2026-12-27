@@ -132,6 +132,9 @@ section{padding:40px 15cqw;text-align:center}
 .weds{font:400 clamp(18px,6cqw,26px)/1.2 var(--deva);color:var(--ink);margin:1cqw 0}
 .hd{font-family:var(--caps);font-size:clamp(12px,3.2cqw,15px);text-transform:uppercase;color:var(--ink);margin:3cqw 0 0}
 .hc{font:500 clamp(15px,4cqw,19px)/1.3 var(--serif);color:var(--ink);margin:1cqw 0 0}
+.map-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-bottom:1px dotted rgba(91,38,21,.45);padding-bottom:1px;transition:color .2s,border-color .2s}
+.map-link svg{width:15px;height:15px;color:var(--accent);flex:0 0 auto}
+.map-link:hover{color:var(--accent);border-color:var(--accent)}
 .cue{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3.5%);width:max-content;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 20px;border:0;background:none;cursor:pointer;
   color:var(--ink);text-shadow:0 0 10px #fdf6ec,0 0 3px #fdf6ec;font-family:var(--caps);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .cue svg{width:20px;height:20px;animation:nudge 1.6s ease-in-out infinite}
@@ -193,6 +196,8 @@ section{padding:40px 15cqw;text-align:center}
 .ev-venue span{display:block;font-weight:400;font-size:15.5px;color:var(--ink2)}
 .ev-dress{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--accent)}
 .ev-note{margin:6px 0 0;font-size:16px;font-style:italic;color:var(--ink2)}
+.ev-map{margin:14px auto 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f3e7d2}
+.ev-map iframe{display:block;width:100%;height:190px;border:0}
 .ev-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .ev.big .ev-b{border-color:var(--accent)}
 .ev.big .cap path{stroke:var(--accent)}

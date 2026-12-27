@@ -71,6 +71,7 @@
   const cap = `<svg class="cap" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="${cusp(1, 299, 64, 4, 9)}" fill="#fdf6ec" stroke="#b9853f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
   const evCard = (e, i) => {
     const where = e.venue || e.address;
+    const embed = safeUrl(e.mapEmbed);
     return `<li class="ev${e === wed ? ' big' : ''}" data-reveal style="--d:${(i % 2) * .08}s">${cap}<div class="ev-ic">${W.evIcon(e)}</div>
     <div class="ev-b">
       <h3>${esc(e.name)}</h3>
@@ -78,9 +79,12 @@
       ${where ? `<p class="ev-venue">${esc(where)}${e.venue && e.address ? `<span>${esc(e.address)}</span>` : ''}</p>` : ''}
       ${e.dress ? `<p class="ev-dress">परिधान: ${esc(e.dress)}</p>` : ''}
       ${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ''}
+      ${embed ? `<div class="ev-map"><iframe src="${esc(embed)}" title="${esc(where || e.name)} मानचित्र" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ''}
       ${where || e.map || e.date ? `<div class="ev-links">${where || e.map ? `<a class="pill" href="${esc(W.mapUrl(e))}" ${ext}>${IC.pin}स्थान / मार्ग</a>` : ''}${e.date ? `<a class="pill" href="${esc(W.calUrl(e))}" ${ext}>${IC.cal}कैलेंडर में जोड़ें</a>` : ''}</div>` : ''}
     </div></li>`;
   };
+  const cityMap = safeUrl(D.cityMap || (wed && W.mapUrl(wed)));
+  const cityHtml = D.city ? (cityMap ? `<a class="map-link" href="${esc(cityMap)}" ${ext}>${IC.pin}<span>${esc(D.city)}</span></a>` : esc(D.city)) : '';
   const person = (p, d) => p.name ? `<div class="pp" data-reveal="bloom" style="--d:${d}s">${p.line ? `<p class="par">${esc(p.line)}</p>` : ''}<p class="nm">${esc(p.full || p.name)}</p></div>` : '';
   const heroDate = hasDate ? `${dt.weekday} · ${dt.day} ${dt.month} ${dt.year}` : '';
   const waReply = CFG.rsvpWhatsapp && (D.rsvp.whatsapp || '').length >= 11;
@@ -98,7 +102,7 @@
           ? `<span class="hn-a">${esc(A.name)}</span><span class="weds">संग</span><span class="hn-b">${esc(B.name)}</span>`
           : `<span class="hn-a">${esc(names[0] || 'सादर निमंत्रण')}</span>`}</h1>
         ${heroDate ? `<p class="hd" data-reveal style="--d:.45s">${esc(heroDate)}</p>` : ''}
-        ${D.city ? `<p class="hc" data-reveal style="--d:.55s">${esc(D.city)}</p>` : ''}
+        ${D.city ? `<p class="hc" data-reveal style="--d:.55s">${cityHtml}</p>` : ''}
       </div>
       <button class="cue" type="button" data-reveal="fade" style="--d:1s"><span>प्रवेश करने के लिए नीचे स्क्रॉल करें</span>${IC.down}</button>
     </div>
@@ -123,7 +127,7 @@
   ${hasDate ? `<section class="date" id="date">
     ${head(ON.scratch ? 'मांगलिक संदेश' : 'शुभ दिन', 'शुभ विवाह लग्न एवं तिथि')}
     <div class="sd" data-reveal>
-      <div class="sd-in"><p class="lbl">${esc(dt.weekday)}</p><p class="big">${esc(dt.day)}</p><p class="lbl">${esc(dt.month)} · ${esc(dt.year)}</p>${D.city ? `<p class="where">${esc(D.city)}</p>` : ''}</div>
+      <div class="sd-in"><p class="lbl">${esc(dt.weekday)}</p><p class="big">${esc(dt.day)}</p><p class="lbl">${esc(dt.month)} · ${esc(dt.year)}</p>${D.city ? `<p class="where">${cityHtml}</p>` : ''}</div>
       ${ON.scratch ? '<canvas aria-label="Scratch to reveal the wedding date" role="img"></canvas>' : ''}
     </div>
     ${ON.scratch ? '<button class="linkbtn" type="button" id="revealAll">तिथि देखने के लिए यहाँ टैप करें</button>' : ''}
